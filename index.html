@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>NeoRoute – AI Smart Mobility &amp; Road Safety</title>
+<meta name="claude:search" content="NeoRoute is an interactive science-exhibition project on smart mobility and road safety. A live top-down city intersection simulation shows adaptive AI traffic signals, accident detection, pedestrian crossings, ambulance priority, smart parking, violation cameras and eco transport. Blue and white futuristic design; similar to a smart city dashboard.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&amp;family=Public+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+<style>
+:root{--navy:#071b3f;--blue:#1f6feb;--sky:#e8f1fd;--cyan:#22d3ee;--ink:#0b1f3f;--bg:#fff;--card:#f3f8ff;--line:#cfe0f7;--mut:#47608a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#06142b;--card:#0c2347;--line:#1b3a6b;--ink:#eaf2ff;--mut:#9db6dd}}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Public Sans",system-ui,sans-serif}
+h1,h2,h3,.d{font-family:"Chakra Petch","Segoe UI",sans-serif;letter-spacing:.01em;margin:0}
+.wrap{max-width:1100px;margin:auto;padding:0 20px}
+header.hero{background:radial-gradient(1200px 500px at 70% -10%,#16498f 0,var(--navy) 60%);color:#fff;padding:44px 0 36px}
+.hero h1{font-size:clamp(34px,6vw,64px);line-height:1.05;max-width:16ch}
+.hero p.s{max-width:56ch;color:#c5d9f7;margin:14px 0 26px}
+.lab{background:#0a2552;border:1px solid #24498a;border-radius:14px;padding:12px;box-shadow:0 20px 60px #0007}
+canvas{width:100%;height:auto;display:block;border-radius:8px;background:#e8f1fd}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
+button{font:600 14px "Public Sans",sans-serif;border:1px solid #3b6fc4;background:#123a7a;color:#fff;padding:9px 13px;border-radius:8px;cursor:pointer}
+button:hover{background:#1d54ad}button:focus-visible,input:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+button.on{background:var(--cyan);color:#05224a;border-color:var(--cyan)}
+.sl{display:flex;gap:18px;flex-wrap:wrap;color:#bcd3f5;font-size:13px;margin:8px 2px}
+.sl label{display:flex;gap:8px;align-items:center}
+.grid{display:grid;grid-template-columns:2fr 1fr;gap:14px;margin-top:10px}
+@media(max-width:820px){.grid{grid-template-columns:1fr}}
+.panel{background:#0d2f66;border-radius:10px;padding:12px 14px;color:#dbe9ff;font-size:13px}
+.kp{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:10px}
+.kp div{background:#0a2552;border-radius:8px;padding:8px}.kp b{display:block;font:700 22px "Chakra Petch",sans-serif;color:#fff}
+#log{list-style:none;margin:0;padding:0;min-height:130px}#log li{padding:4px 0;border-bottom:1px solid #1d4585}
+#log li:first-child{color:#7ee7ff}
+.phone{background:#fff;color:#05224a;border-radius:16px;padding:10px;margin-top:10px}
+.slots{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
+.slots button{padding:8px 0;font-size:12px;background:#d9f7e6;color:#05632f;border-color:#8fdcb0}
+.slots button.t{background:#c9d8ef;color:#4a5e80;border-color:#aebfdc}.slots button.r{background:var(--blue);color:#fff;border-color:var(--blue)}
+section{padding:56px 0}section h2{font-size:clamp(26px,4vw,40px);margin-bottom:8px}
+.lead{color:var(--mut);max-width:62ch;margin:0 0 28px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(285px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px}
+.card:nth-child(1),.card:nth-child(7){border-top:4px solid var(--blue)}
+.card h3{font-size:20px}.card p{margin:0;font-size:15px}.card .k{color:var(--mut)}
+.card button{align-self:flex-start;margin-top:auto;background:var(--blue);border-color:var(--blue)}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:0;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.flow div{padding:20px;background:var(--card);border-right:1px solid var(--line)}.flow h3{color:var(--blue);margin-bottom:6px}
+.alt{background:var(--sky)}@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .alt{background:#08193a}}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}th{font-family:"Chakra Petch",sans-serif;color:var(--blue)}
+.tw{overflow-x:auto}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:24px}@media(max-width:760px){.two{grid-template-columns:1fr}}
+ol,ul.b{padding-left:20px;margin:8px 0}
+.nav{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:34px}.nav b{font-size:22px}.nav a{color:#c5d9f7;text-decoration:none;margin-left:18px;font-size:14px}.nav a:hover{color:#fff;text-decoration:underline}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}.stats div{background:var(--navy);color:#fff;border-radius:14px;padding:22px}.stats b{display:block;font:700 26px "Chakra Petch",sans-serif;color:var(--cyan);margin-bottom:4px}
+details{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:12px 16px;margin-bottom:10px}summary{cursor:pointer;font-weight:600}details p{margin:8px 0 0;color:var(--mut)}
+:root[data-theme="dark"]{--bg:#06142b;--card:#0c2347;--line:#1b3a6b;--ink:#eaf2ff;--mut:#9db6dd}:root[data-theme="dark"] .alt{background:#08193a}
+.nav button{margin-left:18px}
+#toast{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));max-width:320px;background:#fff;color:#05224a;border-left:5px solid #ff4d4d;border-radius:10px;padding:12px 14px;box-shadow:0 12px 40px #0006;transform:translateY(160%);transition:transform .35s;z-index:20;font-size:14px}#toast.show{transform:none}#toast b{display:block}
+.about{display:grid;grid-template-columns:1.2fr 1fr;gap:28px;align-items:start}@media(max-width:760px){.about{grid-template-columns:1fr}}
+form{display:grid;gap:10px;max-width:520px}input[type=text],input[type=email],textarea{font:inherit;padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+@media(prefers-reduced-motion:reduce){#toast{transition:none}}
+footer{background:var(--navy);color:#c5d9f7;padding:30px 0;text-align:center}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap"><nav class="nav" aria-label="Main"><b class="d">NeoRoute</b><span><a href="#lab">Live demo</a><a href="#about">About</a><a href="#features">Features</a><a href="#how">How it works</a><a href="#tech">Tech</a><a href="#build">Build</a><a href="#impact">Impact</a><a href="#faq">Q&amp;A</a><a href="#contact">Contact</a><button id="th" type="button" aria-label="Switch colour theme">Dark mode</button></span></nav>
+<h1 class="d">NeoRoute: roads that see, think and save lives</h1>
+<p class="s">A connected road network where AI signals, sensors and cameras work together. Run the live city below: cause a crash, call an ambulance, send a pedestrian across, or run a red light and watch the system respond.</p>
+<div class="lab" id="lab">
+<canvas id="cv" width="720" height="440" aria-label="Live simulation of a smart intersection"></canvas>
+<div class="bar">
+<button id="run">Pause simulation</button>
+<button id="bm" class="on">AI signals: ON</button>
+<button data-act="crash">Simulate accident</button>
+<button data-act="amb">Call ambulance</button>
+<button data-act="ped">Pedestrian crossing</button>
+<button data-act="rude">Red-light runner</button>
+</div>
+<div class="sl"><label>Traffic <input id="dens" type="range" min="2" max="9" value="5"></label><label>Electric share <input id="ev" type="range" min="0" max="80" value="30"><b id="evv">30%</b></label><span>Demo only: no real emergency service is contacted.</span></div>
+<div class="grid">
+<div class="panel"><div class="kp"><div><b id="k1">0</b>vehicles passed</div><div><b id="k2">0.0s</b>average wait</div><div><b id="k3">0</b>violations caught</div><div><b id="k4">0</b>kg CO₂ avoided</div></div>
+<ul id="log"></ul></div>
+<div class="panel"><b class="d" style="font-size:16px">Parking app</b><div style="margin:4px 0 8px"><span id="pf">0</span> of 10 spaces free. Tap a green space to reserve it.</div>
+<div class="phone"><div class="slots" id="slots"></div></div></div>
+</div></div>
+</div></header>
+
+<section id="about"><div class="wrap about"><div><h2>About NeoRoute</h2><p class="lead">NeoRoute is a school science project that shows how AI, sensors and connected signals could make city roads safer, smoother and cleaner.</p><p>Everything on this page is a simulation built to explain ideas. No real cameras, vehicles or emergency services are connected.</p></div><div class="stats"><div><b>Safer</b>Detect danger early and warn people.</div><div><b>Smarter</b>Signals that adapt to traffic.</div><div><b>Greener</b>Make clean travel the easy choice.</div></div></div></section>
+<section id="features"><div class="wrap">
+<h2>Seven systems, one connected road</h2>
+<p class="lead">Each module works alone, but the real gain comes from sharing data. A crash detected by a camera changes signals, warns drivers and calls help in one chain.</p>
+<div class="cards">
+<div class="card"><h3>1. AI traffic management</h3><p>Cameras and road sensors count queues on every arm. The controller gives green to the busiest road and shortens empty phases.</p><p class="k">Switch AI signals off in the model to compare against a fixed 9-second timer. Watch the average wait.</p><button data-act="mode">Switch signal mode</button></div>
+<div class="card"><h3>2. Smart accident detection</h3><p>Vision AI spots a sudden stop or collision. Vibration and impact sensors confirm it, and a GSM link sends the exact location to emergency services.</p><p class="k">Digital signs upstream warn drivers to slow down.</p><button data-act="crash">Try it</button></div>
+<div class="card"><h3>3. Smart pedestrian safety</h3><p>Sensors at the kerb detect people waiting and stop traffic only when needed. No wasted red lights, no risky guesses.</p><p class="k">Crossing lights glow and the road studs flash.</p><button data-act="ped">Try it</button></div>
+<div class="card"><h3>4. Emergency vehicle priority</h3><p>An RFID tag or siren detector tells the signal an ambulance is coming. The route turns green before it arrives, creating a green corridor.</p><p class="k">Ambulances use the free lane while signals clear the junction.</p><button data-act="amb">Try it</button></div>
+<div class="card"><h3>5. Smart parking</h3><p>Ultrasonic sensors in each bay report free or taken. The app shows live availability and lets drivers reserve a space, so nobody circles the block.</p><p class="k">Less searching means less traffic and fewer emissions.</p><button data-act="park">Reserve a space</button></div>
+<div class="card"><h3>6. Road safety monitoring</h3><p>AI cameras recognise red-light running, speeding, missing helmets and seat belts. Number plates are read and a challan is sent automatically.</p><p class="k">Data also reveals the most dangerous junctions.</p><button data-act="rude">Try it</button></div>
+<div class="card"><h3>7. Eco-friendly transport</h3><p>Priority lanes for buses and cycles, solar-powered EV charging bays and live carbon counters make the green choice the easy choice.</p><p class="k">Raise the electric share slider and watch CO₂ avoided grow.</p><button data-act="eco">Go 80% electric</button></div>
+</div></div></section>
+
+<section class="alt" id="how"><div class="wrap">
+<h2>How the network thinks</h2>
+<p class="lead">Every feature follows the same four-step loop, repeated many times a second.</p>
+<div class="flow">
+<div><h3>Sense</h3>Cameras, radar, IR, ultrasonic and vibration sensors collect the road’s state.</div>
+<div><h3>Decide</h3>An edge AI unit classifies vehicles, predicts queues and ranks urgent events first.</div>
+<div><h3>Act</h3>Signals, crossings, barriers and digital signs change within a fraction of a second.</div>
+<div><h3>Inform</h3>Drivers, hospitals, police and city planners receive alerts and dashboards.</div>
+</div></div></section>
+
+<section class="alt" id="tech"><div class="wrap"><h2>Technologies used</h2><p class="lead">Low-cost parts that a student team can wire and program.</p><div class="cards"><div class="card"><h3>ESP32</h3><p>Wi-Fi microcontroller that runs each junction and talks to the dashboard.</p></div><div class="card"><h3>Arduino</h3><p>Controls LED signals, buzzers and servo barriers.</p></div><div class="card"><h3>IR sensors</h3><p>Count vehicles and detect people waiting at a crossing.</p></div><div class="card"><h3>Ultrasonic sensors</h3><p>Measure distance to see whether a parking bay is free.</p></div><div class="card"><h3>RFID</h3><p>Identifies a tagged ambulance so the signal can turn green.</p></div><div class="card"><h3>GSM module</h3><p>Sends an SMS alert to a chosen phone when a crash is confirmed.</p></div><div class="card"><h3>AI cameras</h3><p>Recognise vehicles, collisions, red-light running and plates.</p></div><div class="card"><h3>Solar panels</h3><p>Power the EV charging bay and sensors with clean energy.</p></div></div></div></section>
+<section id="build"><div class="wrap two">
+<div><h2>Build the exhibition model</h2>
+<p class="lead">A tabletop city on a 2×2 ft base with printed road sheet, LED signals and toy vehicles.</p>
+<div class="tw"><table><tr><th>Part</th><th>Role</th></tr>
+<tr><td>ESP32 / Arduino</td><td>Brain of each junction</td></tr>
+<tr><td>IR + ultrasonic sensors</td><td>Queue, pedestrian and parking detection</td></tr>
+<tr><td>ESP32-CAM</td><td>Vision for accidents and violations</td></tr>
+<tr><td>MPU6050 + vibration sensor</td><td>Crash confirmation</td></tr>
+<tr><td>RFID reader + tag</td><td>Ambulance priority</td></tr>
+<tr><td>LEDs, buzzer, OLED</td><td>Signals, alarms, digital sign</td></tr>
+<tr><td>GSM module</td><td>SMS alert to emergency number</td></tr>
+<tr><td>Solar panel</td><td>Powers the EV charging bay</td></tr></table></div></div>
+<div><h2>Judge demo script</h2>
+<p class="lead">Two minutes, five moments.</p>
+<ol>
+<li>Show normal flow, then toggle AI signals to compare waiting times.</li>
+<li>Press a pedestrian button and traffic stops safely.</li>
+<li>Trigger a crash. The alert, ambulance and warning sign fire together.</li>
+<li>Roll the RFID ambulance through. The light turns green for it.</li>
+<li>Open the parking app and reserve a bay.</li></ol>
+<h3 style="margin-top:22px;font-size:20px">Future scope</h3>
+<ul class="b"><li>Vehicle-to-everything (V2X) messages</li><li>City-wide digital twin</li><li>Solar roads and wireless EV charging</li></ul></div>
+</div></section>
+
+<section class="alt" id="impact"><div class="wrap"><h2>Why it matters</h2><p class="lead">Road crashes are a leading cause of death for young people worldwide. Faster detection, smarter signals and safer crossings attack the problem from every side.</p>
+<div class="stats"><div><b>Faster help</b>Automatic alerts remove the delay of waiting for a passer-by to call.</div><div><b>Less waiting</b>Adaptive signals cut idle time, fuel use and driver frustration.</div><div><b>Safer people</b>Pedestrians, cyclists and ambulances get protection when it counts.</div><div><b>Cleaner air</b>EV, bus and cycle incentives reduce emissions per trip.</div></div></div></section>
+<section id="faq"><div class="wrap"><h2>Questions judges may ask</h2><p class="lead">Short answers for the exhibition table.</p>
+<details><summary>Is this realistic for Indian cities?</summary><p>Yes. Adaptive signals, ANPR cameras and smart parking already run in pilots in several Indian cities. NeoRoute joins them into one connected system.</p></details>
+<details><summary>How are privacy and false alarms handled?</summary><p>Video is processed on the junction unit and only events are sent. An alert needs two confirmations, camera and impact sensor, before it calls emergency services.</p></details>
+<details><summary>What happens if the network fails?</summary><p>Each junction falls back to a safe fixed timer and flashing signs, so roads never go dark.</p></details>
+<details><summary>How much would the model cost to build?</summary><p>A basic tabletop version with an ESP32, a few sensors, LEDs and a camera board is affordable for a school or college budget.</p></details></div></section>
+<section class="alt" id="contact"><div class="wrap"><h2>Contact the team</h2><p class="lead">Ask a question about the project. Add your school and team names here before the exhibition.</p><form id="cf"><input id="cn" type="text" placeholder="Your name" aria-label="Your name" required><input type="email" placeholder="Email" aria-label="Email" required><textarea rows="3" placeholder="Your question" aria-label="Your question" required></textarea><button type="submit">Send message</button><p id="cm" role="status"></p></form></div></section>
+<footer><div class="wrap"><h3 style="color:#fff">Smarter roads. Fewer accidents. Faster help.</h3><p style="margin:6px 0 0">NeoRoute: a smart mobility and road safety project.</p></div></footer>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+const $=s=>document.querySelector(s),g=$('#cv').getContext('2d');
+const SL={h:312,v:172},PED=280,E={h:740,v:470};
+const T={car:{l:26,w:13,v:120},ev:{l:26,w:13,v:120},bus:{l:44,w:16,v:90},bike:{l:12,w:5,v:70},em:{l:32,w:14,v:180}};
+let mode='ai',cars=[],id=1,t=0,sp={h:0,v:0},sig={g:'h',t:0,y:0,nx:'h'},st={n:0,w:0,c:0,viol:0},ped={act:false,y:150},crash=null,flash=0;
+const park=[0,1,1,0,1,1,0,1,1,0];
+const fr=c=>c.p+T[c.k].l/2, lane=c=>c.d==='h'?{x:c.p,y:c.em?215:240}:{x:c.em?380:340,y:c.p};
+function log(m){const l=document.createElement('li');l.textContent=m;$('#log').prepend(l);while($('#log').children.length>6)$('#log').lastChild.remove()}
+function pick(){const r=Math.random(),e=$('#ev').value/100;return r<.05?'bike':r<.12?'bus':r<.12+e*.88?'ev':'car'}
+function spawn(d,o={}){const k=o.k||pick(),p=o.p??-30;
+ if(!o.force&&cars.some(c=>c.d===d&&c.p-T[c.k].l/2<p+T[k].l/2+14))return;
+ cars.push({id:id++,d,k,p,v:o.force?T[k].v:60,w:0,em:k==='em',rude:!!o.rude,done:0,tag:0})}
+function queue(d){return cars.filter(c=>c.d===d&&!c.crash&&!c.em&&fr(c)<=SL[d]+2&&fr(c)>SL[d]-220&&c.v<15).length}
+function swap(to){if(sig.y>0||sig.g===to)return;sig.y=1;sig.nx=to}
+function step(dt){
+ t+=dt;const dn=$('#dens').value;
+ ['h','v'].forEach(d=>{sp[d]-=dt;if(sp[d]<=0){spawn(d);sp[d]=(1/(dn*(d==='h'?.12:.06)))*(.6+Math.random()*.8)}});
+ sig.t+=dt;
+ const em=cars.find(c=>c.em&&fr(c)<400&&c.p>SL[c.d]-300);
+ if(sig.y>0){sig.y-=dt;if(sig.y<=0){sig.g=sig.nx;sig.t=0}}
+ else if(em){if(sig.g!==em.d){swap(em.d);if(!em.said){em.said=1;log('Emergency vehicle detected: green corridor opened')}}}
+ else if(ped.act&&sig.g==='h'&&sig.t>1.5)swap('v');
+ else{const o=sig.g==='h'?'v':'h',qc=queue(sig.g),qo=queue(o);
+  if(mode==='ai'){if((sig.t>5&&qo>qc)||(sig.t>2&&qc===0&&qo>0)||sig.t>14)swap(o)}
+  else if(sig.t>9)swap(o)}
+ if(ped.act){ped.y+=34*dt;if(ped.y>275){ped.act=false;log('Crossing complete: traffic released')}}
+ if(crash){crash.t+=dt;if(crash.t>1.6&&!crash.a){crash.a=1;log('Demo alert sent to a simulated control room. Ambulance dispatched.');spawn('h',{k:'em',force:true})}
+  if(crash.t>13){cars=cars.filter(c=>c!==crash);crash=null;log('Scene cleared. Digital signs reset.')}}
+ const by={h:cars.filter(c=>c.d==='h').sort((a,b)=>b.p-a.p),v:cars.filter(c=>c.d==='v').sort((a,b)=>b.p-a.p)};
+ cars.forEach(c=>{if(c.crash)return;const k=T[c.k];let gap=1e4;
+  if(!c.em&&!c.rude){by[c.d].forEach(o=>{if(o!==c&&o.p>c.p&&!o.em)gap=Math.min(gap,o.p-T[o.k].l/2-fr(c))});
+   const f=fr(c),red=sig.g!==c.d||sig.y>0;
+   if(red&&f<=SL[c.d]+1){const gs=SL[c.d]-f;if(!(sig.y>0&&sig.g===c.d&&gs<20))gap=Math.min(gap,gs)}
+   if(c.d==='h'&&ped.act&&f<=PED+1)gap=Math.min(gap,PED-f)}
+  const vd=Math.max(0,Math.min(k.v,(gap-7)*3.2));c.v+=(vd-c.v)*Math.min(1,dt*5);c.p+=c.v*dt;
+  if(c.v<8)c.w+=dt;if(c.tag>0)c.tag-=dt;
+  if(c.rude&&!c.done&&fr(c)>SL[c.d]+4&&sig.g!==c.d){c.done=1;c.tag=3;flash=.8;st.viol++;
+   fine()}
+  if(c.p>E[c.d]){st.n++;st.w+=c.w;st.c+={ev:.12,bus:.5,bike:.15}[c.k]||0;c.gone=1}});
+ cars=cars.filter(c=>!c.gone);if(flash>0)flash-=dt;
+ $('#k1').textContent=st.n;$('#k2').textContent=(st.n?st.w/st.n:0).toFixed(1)+'s';$('#k3').textContent=st.viol;$('#k4').textContent=st.c.toFixed(1)}
+function blk(x,y,w,h,d=14){g.fillStyle='#86a9de';g.beginPath();g.moveTo(x-d,y-d+h);g.lineTo(x,y+h);g.lineTo(x+w,y+h);g.lineTo(x+w,y);g.lineTo(x+w-d,y-d);g.lineTo(x-d,y-d);g.closePath();g.fill();
+ g.fillStyle='#fff';g.fillRect(x-d,y-d,w,h);g.fillStyle='#cfe1fb';g.fillRect(x-d+8,y-d+8,w-16,h-16);g.strokeStyle='#9fbbe6';g.strokeRect(x-d,y-d,w,h)}
+function rr(x,y,w,h,r,f){g.beginPath();g.roundRect(x,y,w,h,r);g.fillStyle=f;g.fill()}
+function head(x,y,d){const s=sig.g===d?(sig.y>0?'y':'g'):'r';rr(x-5,y,10,28,3,'#071b3f');
+ [['r','#ff4d4d'],['y','#ffc83d'],['g','#2ee6a0']].forEach(([n,c],i)=>{g.beginPath();g.arc(x,y+6+i*8,3,0,7);g.fillStyle=s===n?c:'#274066';if(s===n){g.shadowColor=c;g.shadowBlur=10}g.fill();g.shadowBlur=0})}
+function car(c){const k=T[c.k],p=lane(c);g.save();g.translate(p.x,p.y);if(c.d==='v')g.rotate(Math.PI/2);
+ const col=c.crash?'#9aa9c2':c.k==='ev'?'#22d3ee':c.k==='bus'?'#1f6feb':c.k==='bike'?'#0b1f3f':'#fff';
+ rr(-k.l/2,-k.w/2,k.l,k.w,c.k==='bike'?2:4,col);g.strokeStyle='#0a2a5e';g.lineWidth=1;g.stroke();
+ if(c.k==='car'||c.k==='ev'){g.fillStyle='#0a2a5e55';g.fillRect(-2,-k.w/2+2,8,k.w-4)}
+ if(c.em){g.fillStyle=Math.floor(t*6)%2?'#ff3b3b':'#2f7bff';g.fillRect(-2,-4,5,8);g.fillStyle='#ff3b3b';g.fillRect(-9,-1,8,2);g.fillRect(-6,-4,2,8)}
+ if(c.crash){g.fillStyle=Math.floor(t*4)%2?'#ff3b3b':'#ffc83d';g.beginPath();g.arc(0,0,3,0,7);g.fill()}
+ g.restore();
+ const dx=p.x-360,dy=p.y-220;
+ if(Math.hypot(dx,dy)<240&&!c.em){g.strokeStyle=c.tag>0?'#ff3b3b':'#22d3ee';g.lineWidth=1.2;g.strokeRect(p.x-k.l/2-3,p.y-k.l/2-3,k.l+6,k.l+6);
+  g.fillStyle=c.tag>0?'#ff3b3b':'#0a2a5e';g.font='9px sans-serif';g.fillText(c.tag>0?'VIOLATION':c.crash?'COLLISION':c.k.toUpperCase(),p.x-12,p.y-k.l/2-6)}}
+function draw(){
+ g.fillStyle='#e8f1fd';g.fillRect(0,0,720,440);
+ blk(50,60,150,100);blk(230,60,70,90);blk(580,70,110,100);blk(450,130,100,40,10);
+ g.fillStyle='#2a4a86';g.fillRect(0,180,720,80);g.fillRect(320,0,80,440);
+ g.fillStyle='#fff';g.fillRect(0,176,720,4);g.fillRect(0,260,720,4);g.fillRect(316,0,4,440);g.fillRect(400,0,4,440);
+ g.fillStyle='#2a4a86';g.fillRect(320,180,80,80);
+ g.strokeStyle='#cfe1ff';g.lineWidth=2;g.setLineDash([14,12]);
+ g.beginPath();g.moveTo(0,220);g.lineTo(320,220);g.moveTo(400,220);g.lineTo(720,220);g.moveTo(360,0);g.lineTo(360,180);g.moveTo(360,260);g.lineTo(360,440);g.stroke();g.setLineDash([]);
+ g.fillStyle='#fff';for(let i=0;i<8;i++){g.fillRect(262,182+i*10,16,6);g.fillRect(322+i*10,166,6,12);g.fillRect(322+i*10,262,6,12)}
+ g.fillStyle='#2ee6a0';g.fillRect(0,252,320,3);
+ g.fillStyle='#5b7fbf';g.font='9px sans-serif';g.fillText('Bus and cycle priority lane',8,250);
+ head(306,268,'h');head(300,164,'v');head(414,174,'h');head(414,266,'v');
+ [[268,170],[268,270]].forEach(([x,y])=>{g.beginPath();g.arc(x,y,4,0,7);g.fillStyle='#1f6feb';g.fill();if(ped.act){g.strokeStyle='#22d3ee';g.beginPath();g.arc(x,y,6+(t*20%12),0,7);g.stroke()}});
+ g.fillStyle='#0a2a5e';g.fillRect(426,148,3,22);g.fillRect(426,148,14,6);g.fillStyle='#071b3f';g.fillRect(436,146,10,8);
+ g.fillStyle='#22d3ee14';g.beginPath();g.moveTo(436,152);g.lineTo(330,190);g.lineTo(390,255);g.fill();
+ g.fillStyle='#0a2a5e';g.font='9px sans-serif';g.fillText('AI CAM',420,142);
+ if(flash>0){g.fillStyle='rgba(255,255,255,'+flash+')';g.fillRect(320,180,80,80)}
+ const warn=!!crash;rr(420,30,130,36,5,'#071b3f');g.fillStyle=warn?(Math.floor(t*3)%2?'#ff6b6b':'#ffc83d'):'#7ee7ff';g.font='bold 11px sans-serif';
+ g.fillText(warn?'ACCIDENT AHEAD':'SPEED 40',432,46);g.fillStyle='#fff';g.font='10px sans-serif';g.fillText(warn?'SLOW DOWN':'SMART ROAD ACTIVE',432,60);
+ // EV bays
+ g.fillStyle='#cfe1fb';g.fillRect(40,300,240,100);for(let i=0;i<4;i++){g.strokeStyle='#2ee6a0';g.strokeRect(52+i*56,312,44,60);g.fillStyle='#0a8f63';g.font='bold 11px sans-serif';g.fillText('EV ⚡',60+i*56,346)}
+ g.fillStyle='#0a2a5e';g.font='9px sans-serif';g.fillText('Solar EV charging',44,394);
+ // parking
+ g.fillStyle='#3a5a96';g.fillRect(430,290,280,140);
+ park.forEach((s,i)=>{const x=440+(i%5)*54,y=300+Math.floor(i/5)*64;g.strokeStyle='#fff';g.strokeRect(x,y,46,54);
+  if(s){rr(x+9,y+10,28,34,5,s===2?'#22d3ee':'#e8f1fd')}else{g.fillStyle='#2ee6a0';g.font='bold 16px sans-serif';g.fillText('P',x+16,y+33)}});
+ if(ped.act||ped.y>150&&ped.y<=275){g.beginPath();g.arc(278,ped.y,4,0,7);g.fillStyle='#fff';g.fill();g.strokeStyle='#ffc83d';g.stroke()}
+ cars.forEach(car)}
+function acts(a){
+ if(a==='crash'&&!crash){crash={id:id++,d:'v',k:'car',p:95,v:0,w:0,crash:1,t:0};cars.push(crash);log('AI camera: collision detected on the north road.')}
+ if(a==='mode')$('#bm').click();if(a==='eco'){$('#ev').value=80;$('#evv').textContent='80%';log('Electric share raised to 80%.')}if(a==='park'){const i=park.indexOf(0);if(i>=0){park[i]=2;ps();log('Space P'+(i+1)+' reserved from the app.')}else log('No free spaces right now.')}if(a==='amb')spawn(Math.random()<.5?'h':'v',{k:'em',force:true});
+ if(a==='ped'&&!ped.act){ped={act:true,y:150};log('Pedestrian sensor triggered: vehicles stopping.')}
+ if(a==='rude'){const d=sig.g==='h'?'v':'h';spawn(d,{k:'car',force:true,rude:true,p:SL[d]-90});log('Driver ignoring the red signal...')}}
+document.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>{acts(b.dataset.act);if(b.closest('.card'))$('#lab').scrollIntoView({behavior:'smooth',block:'center'})});
+$('#bm').onclick=e=>{mode=mode==='ai'?'fixed':'ai';e.target.textContent='AI signals: '+(mode==='ai'?'ON':'OFF (fixed timer)');e.target.classList.toggle('on',mode==='ai');st.n=0;st.w=0;log(mode==='ai'?'Adaptive AI control enabled.':'Fixed 9-second timer enabled. Compare average wait.')};
+function ps(){const s=$('#slots');s.innerHTML='';park.forEach((v,i)=>{const b=document.createElement('button');b.textContent=v===0?'P'+(i+1):v===2?'Mine':'Full';b.className=v===1?'t':v===2?'r':'';
+ b.onclick=()=>{if(park[i]===0){park[i]=2;log('Space P'+(i+1)+' reserved from the app.');ps()}};s.appendChild(b)});$('#pf').textContent=park.filter(v=>v===0).length}
+setInterval(()=>{const i=Math.random()*10|0;if(park[i]!==2){park[i]=park[i]?0:1;ps()}},2200);ps();
+log('Network online (simulation). 4 cameras, 12 sensors active.');
+let paused=false;
+$('#run').onclick=e=>{paused=!paused;e.target.textContent=paused?'Start simulation':'Pause simulation';e.target.classList.toggle('on',paused);log(paused?'Simulation paused.':'Simulation running.')};
+$('#ev').oninput=e=>{$('#evv').textContent=e.target.value+'%'};
+function toast(h,m){const x=$('#toast');x.innerHTML='<b></b><span></span>';x.firstChild.textContent=h;x.lastChild.textContent=m;x.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>x.classList.remove('show'),4500)}
+function fine(){const L=()=>String.fromCharCode(65+Math.random()*26|0),pl='MP04 '+L()+L()+' '+(1000+Math.random()*8999|0);log('AI camera: red-light violation. Plate '+pl);toast('Digital fine notice (demo)',pl+' · Red-light violation · Fine ₹500 · Sent to the owner’s app')}
+const th=$('#th'),mq=matchMedia('(prefers-color-scheme: dark)');
+function setT(d){document.documentElement.dataset.theme=d?'dark':'light';th.textContent=d?'Light mode':'Dark mode'}
+setT(mq.matches);th.onclick=()=>setT(document.documentElement.dataset.theme!=='dark');
+$('#cf').onsubmit=e=>{e.preventDefault();$('#cm').textContent='Thanks, '+($('#cn').value.trim()||'friend')+'! This demo form sends nothing and stores nothing.';e.target.reset()};
+let last=performance.now();for(let i=0;i<300;i++)step(1/30);st={n:0,w:0,c:0,viol:0};
+(function loop(n){const dt=Math.min(.05,(n-last)/1e3);last=n;if(!paused)step(dt);draw();requestAnimationFrame(loop)})(last);
+</script>
+</body>
+</html>
